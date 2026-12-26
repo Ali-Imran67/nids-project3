@@ -1,0 +1,4 @@
+-r ../requirements-dev.txt
+torch==2.16.0
+mlflow==3.18.2
+matplotlib>=3.9
