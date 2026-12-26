@@ -2,3 +2,8 @@
 data/nids_full.db
 data/nids_train.db
 models/
+
+mlruns/
+mlflow.db*
+mlartifacts/
+.venv/
