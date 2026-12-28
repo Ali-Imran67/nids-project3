@@ -1,3 +1,5 @@
+[Project 3 setup, results and viva guide](pytorch/README.md)
+
 # NIDS Project
 
 AI-Powered Network Intrusion Detection System (JSON API Edition).
@@ -6,7 +8,7 @@ AI-Powered Network Intrusion Detection System (JSON API Edition).
 
 Project 1 is split into two cleanly decoupled parts:
 1. **ETL Pipeline (`etl/`)**:
-   - `etl`: Programmatic ingestion via HTTP (`requests`) from Hugging Face Datasets Server REST API (`rdpahalavan/CIC-IDS2017`), data cleaning with `pandas` (stripping spaces, snake_case normalization, infinite/NaN handling, deduplication, downcasting), validation with `pydantic` (`NetworkFlow` schema), idempotent loading into `data/nids_full.db` (SQLite), and precomputing summary tables & stratified samples into `data/nids_deploy.db`.
+   - `etl`: Programmatic ingestion via HTTP (`requests`) from Hugging Face Datasets Server REST API (`c01dsnap/CIC-IDS2017`), data cleaning with `pandas` (stripping spaces, snake_case normalization, infinite/NaN handling, deduplication, downcasting), validation with `pydantic` (`NetworkFlow` schema), idempotent loading into `data/nids_full.db` (SQLite), and precomputing summary tables & stratified samples into `data/nids_deploy.db`.
 2. **Deployed Dashboard (`main.py` & `static/`)**:
    - Lightweight root FastAPI application reading strictly from the small, read-only `data/nids_deploy.db`.
    - Rich, interactive EDA dashboard with Plotly.js charts (Binary & Multi-class Imbalance, full feature Correlation Heatmap, Volumetric Profiling scatter plot). Zero Streamlit.
