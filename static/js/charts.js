@@ -384,35 +384,36 @@ async function renderVolumetricScatter() {
    PHASE 2: ML EVALUATION DASHBOARD & PIPELINE TAB CONTROLLER
    ══════════════════════════════════════════════════════════════════════ */
 
-window.switchPipelineTab = function(tab) {
-  const panelEda = el('panelEda');
-  const panelMl = el('panelMl');
-  const btnEda = el('tabBtnEda');
-  const btnMl = el('tabBtnMl');
+const panels = {eda: 'Eda', ml: 'Ml', pytorch: 'Torch', compare: 'Compare'};
 
-  if (tab === 'eda') {
-    if (panelEda) panelEda.style.display = 'block';
-    if (panelMl) panelMl.style.display = 'none';
-    if (btnEda) btnEda.classList.add('active');
-    if (btnMl) btnMl.classList.remove('active');
-    ['chartBinaryDist', 'chartAttackBreakdown', 'chartCorrelationHeatmap', 'chartVolumetricScatter'].forEach(id => {
-      const node = document.getElementById(id);
-      if (node && node.data) Plotly.Plots.resize(node);
-    });
-  } else {
-    if (panelEda) panelEda.style.display = 'none';
-    if (panelMl) panelMl.style.display = 'block';
-    if (btnEda) btnEda.classList.remove('active');
-    if (btnMl) btnMl.classList.add('active');
-    ['chartMlRocCurve', 'chartMlFeatureImportance'].forEach(id => {
-      const node = document.getElementById(id);
-      if (node && node.data) Plotly.Plots.resize(node);
-    });
-  }
+window.switchPipelineTab = function(tab) {
+  location.hash = tab;
 };
 
+function showTab() {
+  const hash = location.hash.slice(1);
+  const tab = Object.hasOwn(panels, hash) ? hash : 'eda';
+  for (const [key, suffix] of Object.entries(panels)) {
+    const active = tab === key;
+    el('panel' + suffix).style.display = active ? 'block' : 'none';
+    const button = el('tabBtn' + suffix);
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  }
+  if (tab === 'pytorch' || tab === 'compare') loadResults(tab);
+  el('panel' + panels[tab]).querySelectorAll('.js-plotly-plot').forEach(chart => Plotly.Plots.resize(chart));
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showTab);
+document.addEventListener('DOMContentLoaded', showTab);
+
+let mlRequest;
+function getMlReport() {
+  return mlRequest ??= fetchJSON('/api/ml/metrics');
+}
+
 async function initMlDashboard() {
-  const data = await fetchJSON('/api/ml/metrics');
+  const data = await getMlReport();
   if (!data || !data.ready) {
     console.warn('[ML Dashboard] Evaluation metrics pending or not available yet.');
     return;

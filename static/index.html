@@ -36,7 +36,7 @@
         </div>
         <div class="nav-title-group">
           <h1 class="nav-title">NIDS Intelligence</h1>
-          <span class="nav-version">v2.0 SOC</span>
+          <span class="nav-version">v3.0 SOC</span>
         </div>
       </div>
 
@@ -97,6 +97,14 @@
         </svg>
         <span>2. ML Evaluation</span>
         <span class="pill pill-cyan">CLO3 &bull; Random Forest</span>
+      </button>
+      <button class="pipeline-tab-btn" id="tabBtnTorch" onclick="switchPipelineTab('pytorch')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 8l10 6 10-6zM2 12l10 6 10-6M2 16l10 6 10-6"/></svg>
+        <span>3. PyTorch</span><span class="pill pill-cyan">MLflow</span>
+      </button>
+      <button class="pipeline-tab-btn" id="tabBtnCompare" onclick="switchPipelineTab('compare')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>
+        <span>Compare models</span>
       </button>
     </nav>
 
@@ -604,13 +612,49 @@
 
     </div><!-- /panelMl -->
 
+    <section id="panelTorch" class="results" style="display:none" aria-label="PyTorch evaluation">
+      <div id="torchScores" class="ml-kpi-grid">Loading PyTorch results…</div>
+      <div class="result-pair">
+        <article class="bento-card">
+          <h2>Training &amp; validation loss <span class="pill pill-cyan" id="epoch"></span></h2>
+          <div id="lossPlot" role="img" aria-label="Weighted binary cross entropy by epoch"></div>
+          <p id="lossNote"></p>
+        </article>
+        <article class="bento-card">
+          <h2>MLflow search <span id="gridCount" class="pill pill-neutral">Trials</span></h2>
+          <div id="gridTable"></div>
+          <p>Highest validation F1 wins. Lower validation loss breaks ties.</p>
+          <p>Selected run <code id="winnerId"></code></p>
+        </article>
+      </div>
+      <div class="result-pair">
+        <article class="bento-card"><h2>Confusion matrix <span class="pill pill-neutral">Test set</span></h2>
+          <div id="torchMatrix"></div><p id="matrixSummary"></p>
+        </article>
+        <article class="bento-card"><h2>Neural network</h2>
+          <p id="architecture"></p><p id="splits"></p>
+          <a href="#compare">Compare with Random Forest →</a>
+        </article>
+      </div>
+    </section>
+    <section id="panelCompare" class="results" style="display:none" aria-label="Model comparison">
+      <article class="bento-card">
+        <h2>Project 2 vs Project 3 <span class="pill pill-cyan" id="testSize"></span></h2>
+        <p id="takeaway">Loading test results…</p>
+        <div id="comparison"></div>
+        <p>Each model used a different validation method for tuning. Compare the test rows to judge performance on held-out flows. Related flows from the same session may appear in both training and test sets, so performance on new networks may differ.</p>
+      </article>
+      <div class="result-pair" id="errors"></div>
+      <a href="#pytorch">View PyTorch training results →</a>
+    </section>
+
     <!-- ====================================================================
          6. COMPACT MINIMAL FOOTER
          ==================================================================== -->
     <footer class="app-footer">
       <div class="footer-left">
         <span class="footer-beacon"></span>
-        <span>NIDS Intelligence Platform &bull; Phase 1 ETL &amp; EDA &bull; Phase 2 scikit-learn ML Pipeline</span>
+        <span>NIDS Intelligence Platform &bull; Phase 1 ETL &amp; EDA &bull; Phase 2 scikit-learn &bull; Phase 3 PyTorch</span>
       </div>
       <div>Read-Only SQLite Ingestion Store &bull; Decoupled Static Architecture</div>
     </footer>
@@ -619,5 +663,6 @@
 
   <!-- Visualization Engine & Interactions -->
   <script src="/static/js/charts.js"></script>
+  <script src="/static/js/results.js"></script>
 </body>
 </html>
